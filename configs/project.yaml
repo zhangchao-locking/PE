@@ -1,0 +1,47 @@
+project:
+  name: low-dose-ctpa-pe-ai-v3
+  description: Low-dose AIIR CTPA PE detection, segmentation, quantification, and structured reporting.
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  labels_dir: data/labels
+  manifests_dir: data/manifests
+  nnunet_dir: data/nnunet
+  reports_dir: reports
+  models_dir: models
+
+data_strategy:
+  public_pretrain:
+    datasets: [CAD-PE, READ, FUMPE]
+    target_cases: 166
+  inhouse_adaptation:
+    target_cases: 5-8
+    use: domain_adaptation_only
+  inhouse_test:
+    target_cases: 22-25
+    use: locked_independent_test
+
+preprocess:
+  target_spacing: [1.0, 1.0, 1.0]
+  hu_clip: [-1000, 1000]
+  pe_window_center: 100
+  pe_window_width: 700
+  clahe_clip_limit: 0.01
+  clahe_kernel_size: 64
+  normalize_mean: 0.0
+  normalize_std: 1.0
+
+postprocess:
+  probability_threshold: 0.5
+  min_component_voxels: 8
+  min_component_volume_mm3: 2.0
+  vessel_dilation_mm: 2.0
+
+acceptance:
+  sensitivity: 0.90
+  specificity: 0.80
+  false_positives_per_case: 2.0
+  dice: 0.75
+  hd95_mm: 3.0
+

@@ -1,0 +1,23 @@
+name: pe-cta
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - scikit-image
+  - simpleitk
+  - pydicom
+  - nibabel
+  - pandas
+  - pyyaml
+  - onnx
+  - onnxruntime
+  - pytorch
+  - pip
+  - pip:
+      - nnunetv2
+      - TotalSegmentator
+      - reportlab
+

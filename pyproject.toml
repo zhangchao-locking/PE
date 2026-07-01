@@ -1,0 +1,22 @@
+[project]
+name = "pe-cta-ai"
+version = "0.1.0"
+description = "Low-dose CTPA pulmonary embolism detection, segmentation, quantification, and reporting pipeline."
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "scikit-image",
+  "SimpleITK",
+  "pydicom",
+  "nibabel",
+  "onnxruntime",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+

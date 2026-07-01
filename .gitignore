@@ -1,0 +1,36 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large/raw medical datasets and generated outputs
+data/raw/
+data/processed/
+data/quarantine/
+data/labels/
+reports/
+医院标签/
+医院标签.zip
+
+# Model artifacts and medical image volumes
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+*.rar
+*.zip
+*.pkl
+
+# Runtime logs
+*.log
